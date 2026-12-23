@@ -5,6 +5,8 @@
 #include "../cmdPrint/cmdPrint.h"
 #include <filesystem>
 #include <fstream>
+#include <urlmon.h>
+#include <windows.h>
 
 using namespace std;
 using namespace filesystem;
@@ -30,10 +32,10 @@ extern "C" __declspec(dllexport) void SETUP_LH() {
     if (create_directory("../site")) {
         P.CMDPRINT("setting up LH");
         S.CREATFILE("../site/add.txt", "ADDED LINKS:");
-        S.CREATFILE("../site/index.html", R"(<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Title</title></head><body><h1>HI HELLO llllloooocccaaaalllhhhoooossssttttt</h1><a href="time-shooter-3-main/tms3.html"><h1>time shooter 3</h1></a><a href="BasketRandom-gh-pages/index.html"><h1>basket random</h1></a><div id="addLinks"></div></body></html>)");
+        S.CREATFILE("../site/student-playgroundv3.html", R"(<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Title</title></head><body><h1>HI HELLO llllloooocccaaaalllhhhoooossssttttt</h1><a href="time-shooter-3-main/tms3.html"><h1>time shooter 3</h1></a><a href="BasketRandom-gh-pages/index.html"><h1>basket random</h1></a><div id="add"></div></body></html>)");
     } else {
         P.CMDPRINT("LETS GOOOOO");
-        P.CMDPRINT("if u delete index.html i'll cook u in more ways than 1");
+        P.CMDPRINT("if u delete add.txt i'll cook u in more ways than 1");
     }
 }
 
@@ -54,7 +56,7 @@ extern "C" __declspec(dllexport) void DOWNLOAD(string URL, string TAR_FOLDER = "
         if (!file.is_open()) {
             cout << "cant open file" << endl;
         } else {
-            string addB = R"(<a href=")" + filename + R"("><h1>)" + filename + R"("</h1></a>)";
+            string addB = R"(<a href=")" + filename + R"("><h1>)" + filename + R"(</h1></a>)";
             file << addB;
         }
         file.close();
@@ -66,4 +68,43 @@ extern "C" __declspec(dllexport) void DOWNLOAD(string URL, string TAR_FOLDER = "
     }
 
     P.CMDPRINT("downloaded stuff");
+}
+
+extern "C" __declspec(dllexport) void DOWNLOADLOCAL(string TAR_FILE, string TAR_DEST = R"(Users\rowan\CLionProjects\untitled17\site)") {
+    if (TAR_FILE.ends_with(".zip")) {
+        string CMDB = R"(tar -xf ")" + TAR_FILE + R"(" -C C:\)" + TAR_DEST;
+        system(CMDB.c_str());
+
+        string directoryName = path(TAR_FILE).stem().string();
+        string directory = regex_replace(directoryName, regex(R"(\s*\(\d+\)$)"), "");
+
+        ofstream file("../site/add.txt");
+        if (!file.is_open()) {
+            cout << "cant open file" << endl;
+        } else {
+            string addB = R"(<a href=")" + directory + R"(/index.html)" + R"("><h1>)" + directory + R"(</h1></a>)";
+            file << addB;
+        }
+        file.close();
+
+        P.CMDPRINT("downloaded stuff");
+    } else if (TAR_FILE.ends_with(".html")) {
+        string CMDB = "copy " + TAR_FILE + " " + R"(C:\)" + TAR_DEST;
+        system(CMDB.c_str());
+
+        string filename = path(TAR_FILE).filename().string();
+
+        ofstream file("../site/add.txt");
+        if (!file.is_open()) {
+            cout << "cant open file" << endl;
+        } else {
+            string addB = R"(<a href=")" + filename + R"("><h1>)" + filename + R"("</h1></a>)";
+            file << addB;
+        }
+        file.close();
+
+        P.CMDPRINT("downloaded stuff");
+    } else {
+        P.CMDPRINT("not valid");
+    }
 }
