@@ -7,6 +7,7 @@
 #include <fstream>
 #include <urlmon.h>
 #include <windows.h>
+#include <regex>
 
 using namespace std;
 using namespace filesystem;

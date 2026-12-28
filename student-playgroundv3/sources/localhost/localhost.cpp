@@ -8,8 +8,6 @@
 
 using namespace httplib;
 using namespace std;
-PRINT P;
-
 LOCALHOST::LOCALHOST() {
 
 }
@@ -23,6 +21,7 @@ string HTML(const string& filename) {
 }
 
 extern "C" __declspec(dllexport) void LH(int PORT = 8000, string TAR_FOLDER = "../site") {
+    PRINT P;
     Server SERVER;
 
     SERVER.Get("/", [](const Request&, Response& res) {
