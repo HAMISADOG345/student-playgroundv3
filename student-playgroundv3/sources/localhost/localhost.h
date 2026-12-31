@@ -10,7 +10,7 @@
 class __declspec(dllexport) LOCALHOST {
     public:
     LOCALHOST();
-    void LH(int PORT = 8000, std::string TAR_FOLDER = "./site");
+    void LH(int PORT = 8000, std::string TAR_FOLDER = "site");
 };
 
 

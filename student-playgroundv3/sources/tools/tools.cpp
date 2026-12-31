@@ -30,17 +30,17 @@ void TOOLS::CREATFILE(string PATH, string FILEC) {
 
 extern "C" __declspec(dllexport) void SETUP_LH() {
     TOOLS S;
-    if (create_directory("../site")) {
+    if (create_directory("site")) {
         P.CMDPRINT("setting up LH");
-        S.CREATFILE("../site/add.txt", "ADDED LINKS:");
-        S.CREATFILE("../site/student-playgroundv3.html", R"(<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Title</title></head><body><h1>HI HELLO llllloooocccaaaalllhhhoooossssttttt</h1><a href="time-shooter-3-main/tms3.html"><h1>time shooter 3</h1></a><a href="BasketRandom-gh-pages/index.html"><h1>basket random</h1></a><div id="add"></div></body></html>)");
+        S.CREATFILE("site/add.txt", "ADDED LINKS:");
+        S.CREATFILE("site/student-playgroundv3.html", R"(<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Title</title></head><body><h1>HI HELLO llllloooocccaaaalllhhhoooossssttttt</h1><a href="time-shooter-3-main/tms3.html"><h1>time shooter 3</h1></a><a href="BasketRandom-gh-pages/index.html"><h1>basket random</h1></a><div id="add"></div></body></html>)");
     } else {
         P.CMDPRINT("LETS GOOOOO");
         P.CMDPRINT("if u delete add.txt i'll cook u in more ways than 1");
     }
 }
 
-extern "C" __declspec(dllexport) void DOWNLOAD(string URL, string TAR_FOLDER = "../site") {
+extern "C" __declspec(dllexport) void DOWNLOAD(string URL, string TAR_FOLDER = "site") {
     string CMDB = R"("tar -xf temp.zip -C \"")" + TAR_FOLDER + R"("\"")";
 
     if (URL.ends_with(".zip")) {
@@ -53,7 +53,7 @@ extern "C" __declspec(dllexport) void DOWNLOAD(string URL, string TAR_FOLDER = "
         path savePath = path(savePathB);
         system(("curl -sL \"" + URL + "\" -o \"" + savePath.string() + "\"").c_str());
 
-        ofstream file("../site/add.txt");
+        ofstream file("site/add.txt");
         if (!file.is_open()) {
             cout << "cant open file" << endl;
         } else {
@@ -79,7 +79,7 @@ extern "C" __declspec(dllexport) void DOWNLOADLOCAL(string TAR_FILE, string TAR_
         string directoryName = path(TAR_FILE).stem().string();
         string directory = regex_replace(directoryName, regex(R"(\s*\(\d+\)$)"), "");
 
-        ofstream file("../site/add.txt");
+        ofstream file("site/add.txt");
         if (!file.is_open()) {
             cout << "cant open file" << endl;
         } else {
@@ -95,7 +95,7 @@ extern "C" __declspec(dllexport) void DOWNLOADLOCAL(string TAR_FILE, string TAR_
 
         string filename = path(TAR_FILE).filename().string();
 
-        ofstream file("../site/add.txt");
+        ofstream file("site/add.txt");
         if (!file.is_open()) {
             cout << "cant open file" << endl;
         } else {
