@@ -5,9 +5,13 @@
 #include "localhost.h"
 #include "httplib.h"
 #include "../cmdPrint/cmdPrint.h"
+#include <thread>
 
 using namespace httplib;
 using namespace std;
+
+Server* FRVR = nullptr;
+
 LOCALHOST::LOCALHOST() {
 
 }
@@ -21,25 +25,29 @@ string HTML(const string& filename) {
 }
 
 extern "C" __declspec(dllexport) void LH(int PORT = 8000, string TAR_FOLDER = "site") {
+
+    if (FRVR == nullptr) {return;}
+
     PRINT P;
-    Server SERVER;
 
-    SERVER.Get("/", [](const Request&, Response& res) {
-        string html = HTML("site/student-playgroundv3.html");
-        string links = HTML("site/add.txt");
+    thread([PORT, TAR_FOLDER]() {
+        FRVR = new Server();
 
-        string target = "id=\"content-box\">";
-        size_t pos = html.find(target);
-        if (pos != string::npos) {
-            html.insert(pos + target.length(), links);
-        }
+        FRVR->Get("/", [](const Request&, Response& res) {
+            string html = HTML("site/student-playgroundv3.html");
+            string links = HTML("site/add.txt");
 
-        res.set_content(html, "text/html");
-    });
+            string target = "id=\"content-box\">";
+            size_t pos = html.find(target);
+            if (pos != string::npos) {
+                html.insert(pos + target.length(), links);
+            }
 
-    SERVER.set_mount_point("/", TAR_FOLDER);
+            res.set_content(html, "text/html");
+        });
 
-    while (true) {
-        SERVER.listen("0.0.0.0", PORT);
-    }
+        FRVR->set_mount_point("/", TAR_FOLDER);
+
+        FRVR->listen("0.0.0.0", PORT);
+    }).detach();
 }

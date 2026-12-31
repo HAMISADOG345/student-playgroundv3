@@ -1,4 +1,4 @@
-LOCALHOST: g++ -shared localhost/localhost.h localhost/localhost.cpp localhost/httplib.h localhost/LHEXPORTS.def cmdPrint/cmdPrint.h cmdPrint/cmdPrint.cpp -lws2_32 -o localhost.dll
+LOCALHOST: g++ -shared -pthread localhost/localhost.cpp localhost/LHEXPORTS.def cmdPrint/cmdPrint.cpp -lws2_32 -o localhost.dll
 TOOLS: g++ -shared -static -o tools.dll cmdPrint/cmdPrint.cpp tools/tools.cpp tools/TLEXPORTS.def -lurlmon
 
 NEEDS MINGW64 tho idk if u can get it with lwsd prob try at home

@@ -11,6 +11,7 @@ class TOOLS {
     public:
     TOOLS();
     void CREATFILE(std::string PATH, std::string FILEC);
+    void GET(std::string URL, std::string TAR_FOLDER);
 };
 
 
