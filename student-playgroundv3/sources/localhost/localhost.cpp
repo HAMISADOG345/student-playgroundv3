@@ -26,7 +26,7 @@ string HTML(const string& filename) {
 
 extern "C" __declspec(dllexport) void LH(int PORT = 8000, string TAR_FOLDER = "site") {
 
-    if (FRVR == nullptr) {return;}
+    if (FRVR != nullptr) {return;}
 
     PRINT P;
 
